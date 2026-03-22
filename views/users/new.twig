@@ -1,0 +1,21 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+  <section class="card">
+    <h2>Creer un utilisateur</h2>
+    <form method="post" action="/users" class="form">
+      <label>
+        Nom
+        <input type="text" name="name" value="{{ form.name|default('') }}" required />
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" value="{{ form.email|default('') }}" required />
+      </label>
+      <div class="form-actions">
+        <button type="submit">Creer</button>
+        <a href="/users" class="button secondary">Annuler</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+  <section class="card">
+    <h2>Utilisateur #{{ user.id }}</h2>
+    <dl class="details">
+      <div>
+        <dt>Nom</dt>
+        <dd>{{ user.name }}</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd>{{ user.email }}</dd>
+      </div>
+      <div>
+        <dt>Cree le</dt>
+        <dd>{{ user.createdAt }}</dd>
+      </div>
+      <div>
+        <dt>Modifie le</dt>
+        <dd>{{ user.updatedAt }}</dd>
+      </div>
+    </dl>
+    <div class="form-actions">
+      <a href="/users/{{ user.id }}/edit" class="button">Modifier</a>
+      <form method="post" action="/users/{{ user.id }}/delete" class="inline">
+        <button type="submit" onclick="return confirm('Supprimer cet utilisateur ?');">Supprimer</button>
+      </form>
+      <a href="/users" class="button secondary">Retour</a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+  <section class="card">
+    <h2>{{ title|default('Erreur') }}</h2>
+    <p>{{ message|default('Une erreur est survenue.') }}</p>
+    <a href="/users" class="button secondary">Retour a la liste</a>
+  </section>
+{% endblock %}
